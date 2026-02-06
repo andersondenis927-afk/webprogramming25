@@ -66,3 +66,12 @@
     </div>
 </footer>
 
+<?php
+$fileName = basename($_SERVER['PHP_SELF']);
+$lastModified = filemtime($fileName);
+$formattedDate = date("F d, Y H:i:s", $lastModified);
+
+echo "<div style='margin-top:30px;font-size:14px;opacity:0.7;'>
+        Last modified: $formattedDate
+      </div>";
+?>
