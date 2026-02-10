@@ -1,103 +1,105 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <header>
-            <?php include 'header.php'; ?>
-        </header>
-    </head>
-    <body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <header>
+        <?php include 'header.php'; ?>
+    </header>
+</head>
+<body>
 
-    <form method ="post">
-        Name: <input type="text" name="name" required><br><br>
-        Age: <input type="number" name="age" required><br><br>
-        <input type="submit" name="submit" value="Check">
-    </form>
+<form method="post">
+    Name: <input type="text" name="name" required><br><br>
+    Age: <input type="number" name="age" required><br><br>
+    <input type="submit" name="submit_age" value="Check">
+</form>
 
-    <?php 
-    if (isset($_POST['submit_age'])) {
+<?php 
+if (isset($_POST['submit_age'])) {
 
-        $name1 = $_POST['name'];
-        $age1 = $_POST['age'];
+    $name1 = $_POST['name'];
+    $age1 = $_POST['age'];
 
-        if ($age1 >= 18) {
-            echo "Hello, $name1! You have a right to vote!";
-        }
-        else {
-            echo "Hello, $name1! You dont have a right to vote!";
-        }
+    if ($age1 >= 18) {
+        echo "Hello, $name1! You have a right to vote!";
     }
-    ?>
-    <br>
-    <?php
-    $month = date("F");
-
-    switch ($month){
-        case "August";
-            echo "It's August, so it's still holiday.";
-            break;
-
-        default:    
-            echo "Not August, this is $month so I don't have any holidays.";
+    else {
+        echo "Hello, $name1! You dont have a right to vote!";
     }
-    ?>
-    <br>    
+}
+?>
+<br>
 
-    <form method="post">
-        Write a number:
-        <input type="number" name="number" required>
-        <br><br>
-        <input type="submit" name="submit" value="Show the table">
-    </form>
+<?php
+$month = date("F");
 
-    <?php
-    if (isset($_POST['submit_table'])){
-        $n = $_POST['number'];
+switch ($month){
+    case "August":
+        echo "It's August, so it's still holiday.";
+        break;
 
-        echo "<h3>Multiplication table for the number $n</h3>";
+    default:    
+        echo "Not August, this is $month so I don't have any holidays.";
+}
+?>
+<br>    
 
-        for ($i = 1; $i <= 10; $i++) {
-            echo "$n * $i = " . ($n * $i) . "<br>";
-        }
+<form method="post">
+    Write a number:
+    <input type="number" name="number" required>
+    <br><br>
+    <input type="submit" name="submit_table" value="Show the table">
+</form>
+
+<?php
+if (isset($_POST['submit_table'])){
+    $n = $_POST['number'];
+
+    echo "<h3>Multiplication table for the number $n</h3>";
+
+    for ($i = 1; $i <= 10; $i++) {
+        echo "$n * $i = " . ($n * $i) . "<br>";
     }
-    ?>
-    <br>
-    <form method="post">
-        Enter a number n: 
-        <input type="number" name="number" required>
-        <br><br>
-        <input type="submit" name="submit" value="Show numbers">
-    </form>
+}
+?>
+<br>
 
-    <?php
-    if (isset($_POST['submit_number'])) {
+<form method="post">
+    Enter a number n: 
+    <input type="number" name="number" required>
+    <br><br>
+    <input type="submit" name="submit_number" value="Show numbers">
+</form>
 
-        $n = $_POST['number']; 
-        $i = 1; 
+<?php
+if (isset($_POST['submit_number'])) {
 
-        echo "<h3>Number from 1 to $n:</h3>";
+    $n = $_POST['number']; 
+    $i = 1; 
 
-        while ($i <= $n) {
-            echo $i . " ";
-            $i++; 
-        }
+    echo "<h3>Number from 1 to $n:</h3>";
+
+    while ($i <= $n) {
+        echo $i . " ";
+        $i++; 
     }
-    ?>
-    <br>
-    <?php
+}
+?>
+<br>
 
-    $myarray = array("HTML", "CSS", "PHP", "JavaScript");
+<?php
+$myarray = array("HTML", "CSS", "PHP", "JavaScript");
 
-    echo "<h3>The elements of an array:</h3>";
+echo "<h3>The elements of an array:</h3>";
 
-    foreach ($myarray as $value) {
-        echo $value . "<br>";
-    }
+foreach ($myarray as $value) {
+    echo $value . "<br>";
+}
+?>
+<br>
 
-    ?>
-    <br>
-        <footer>
-            <?php include 'footer.php'; ?>
-        </footer>
+<footer>
+    <?php include 'footer.php'; ?>
+</footer>
         
-    </body>
-    </html>
+</body>
+</html>
